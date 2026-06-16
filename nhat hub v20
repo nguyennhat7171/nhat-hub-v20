@@ -1,0 +1,143 @@
+--[[
+    ███╗   ██╗██╗  ██╗ █████╗ ████████╗    ██╗  ██╗██╗   ██╗██████╗ 
+    ████╗  ██║██║  ██║██╔══██╗╚══██╔══╝    ██║  ██║██║   ██║██╔══██╗
+    ██╔██╗ ██║███████║███████║   ██║       ███████║██║   ██║██████╔╝
+    ██║╚██╗██║██╔══██║██╔══██║   ██║       ██╔══██║██║   ██║██╔══██╗
+    ██║ ╚████║██║  ██║██║  ██║   ██║       ██║  ██║╚██████╔╝██████╔╝
+    ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝       ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ 
+    
+                    N H A T   H U B
+           Attack on Titan: Revolution
+                 Delta Mobile - Siêu Tốc Độ
+]]
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Nhat Hub | AoT:R",
+    LoadingTitle = "Nhat Hub",
+    LoadingSubtitle = "Siêu Tốc Độ & Nhảy Cao",
+})
+
+local MainTab = Window:CreateTab("Tốc Độ & Nhảy", 4483362458)
+
+MainTab:CreateSection("🚀 Tốc Độ Siêu Cao")
+
+-- Toggle Bật/Tắt Tốc Độ
+local SpeedToggle = MainTab:CreateToggle({
+    Name = "Bật Tốc Độ Siêu Cao",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().SuperSpeed = Value
+        if Value then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = getgenv().SpeedValue or 250
+            end)
+        else
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+            end)
+        end
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "Giá Trị Tốc Độ",
+    Range = {16, 1000},
+    Increment = 10,
+    CurrentValue = 250,
+    Callback = function(Value)
+        getgenv().SpeedValue = Value
+        if getgenv().SuperSpeed then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+            end)
+        end
+    end,
+})
+
+MainTab:CreateSection("🦘 Độ Nhảy Siêu Cao")
+
+-- Toggle Bật/Tắt Nhảy Cao
+local JumpToggle = MainTab:CreateToggle({
+    Name = "Bật Độ Nhảy Cao",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().SuperJump = Value
+        if Value then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = getgenv().JumpValue or 300
+            end)
+        else
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = 50
+            end)
+        end
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "Giá Trị Độ Nhảy",
+    Range = {50, 800},
+    Increment = 10,
+    CurrentValue = 300,
+    Callback = function(Value)
+        getgenv().JumpValue = Value
+        if getgenv().SuperJump then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+            end)
+        end
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "Nhảy Vô Hạn (Infinite Jump)",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().InfiniteJump = Value
+    end,
+})
+
+-- Infinite Jump
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if getgenv().InfiniteJump then
+        pcall(function()
+            game.Players.LocalPlayer.Character.Humanoid:ChangeState("Jumping")
+        end)
+    end
+end)
+
+-- ==================== TIỆN ÍCH ====================
+local UtilityTab = Window:CreateTab("Tiện Ích", 4483362458)
+
+UtilityTab:CreateToggle({
+    Name = "NoClip (Xuyên Tường)",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().NoClip = Value
+    end,
+})
+
+game:GetService("RunService").Stepped:Connect(function()
+    if getgenv().NoClip then
+        pcall(function()
+            local char = game.Players.LocalPlayer.Character
+            if char then
+                for _, part in pairs(char:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+Rayfield:Notify({
+    Title = "Nhat Hub",
+    Content = "Siêu Tốc Độ & Nhảy Cao đã sẵn sàng!\nBật toggle và kéo thanh trượt theo ý.",
+    Duration = 8,
+})
+
+print("✅ Nhat Hub - Siêu Tốc Độ Loaded!")
